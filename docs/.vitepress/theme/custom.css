@@ -1,0 +1,44 @@
+:root {
+  --vp-c-brand-1: #6e2bd9;
+  --vp-c-brand-2: #5c21b9;
+  --vp-c-brand-3: #4b1e95;
+  --vp-c-brand-soft: rgba(110, 43, 217, 0.12);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #6e2bd9 20%, #8140e6 55%, #bb97f7);
+  --vp-home-hero-image-background-image: radial-gradient(ellipse, rgba(129, 64, 230, 0.25), transparent 70%);
+  --vp-home-hero-image-filter: blur(2rem);
+}
+
+.dark {
+  --vp-c-brand-1: #bb97f7;
+  --vp-c-brand-2: #9b65f0;
+  --vp-c-brand-3: #8140e6;
+  --vp-c-brand-soft: rgba(155, 101, 240, 0.16);
+  --vp-c-bg: #0f0d14;
+  --vp-c-bg-alt: #1a1623;
+  --vp-c-bg-soft: #1a1623;
+  --vp-home-hero-name-background: linear-gradient(120deg, #bb97f7 20%, #d7c2fb 60%, #8dff9f);
+}
+
+.vp-doc img {
+  border-radius: 0.75rem;
+}
+
+/* Long paths and config keys should wrap on phones. Tables scroll independently. */
+.vp-doc :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+.VPHero .image-src {
+  width: min(16rem, 65vw);
+  height: auto;
+}
+
+.VPFeature .link-text-icon {
+  display: none;
+}
+
+.vp-doc a:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}

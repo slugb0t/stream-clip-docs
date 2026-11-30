@@ -1,0 +1,21 @@
+{
+    "name":  "stream-clip-docs",
+    "private":  true,
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "vitepress dev docs",
+                    "build":  "vitepress build docs",
+                    "preview":  "vitepress preview docs"
+                },
+    "devDependencies":  {
+                            "vitepress":  "1.6.4",
+                            "vue":  "3.5.46"
+                        },
+    "dependencies":  {
+                         "mermaid":  "12.4.0"
+                     },
+    "engines":  {
+                    "node":  "\u003e=24"
+                },
+    "packageManager":  "pnpm@12.23.0"
+}
