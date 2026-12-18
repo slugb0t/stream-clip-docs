@@ -9,6 +9,13 @@ git clone https://github.com/slugb0t/stream-clips.git
 cd stream-clips
 ```
 
+That is the latest code. To install a fixed version instead, clone a [release](https://github.com/slugb0t/stream-clips/releases) by its tag:
+
+```sh
+git clone --branch v0.1.0 https://github.com/slugb0t/stream-clips.git
+cd stream-clips
+```
+
 Run the host setup as root. In a Proxmox deployment, prepare the container first and run the deployment script on the Proxmox host.
 
 ## Prepare the host and deploy
