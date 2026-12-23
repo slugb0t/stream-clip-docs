@@ -8,7 +8,7 @@ Start with **Today** for warnings and **Status** for service health. On mobile, 
 | No streamers yet | Connect Twitch first, then open **Streamers > Add**. |
 | Streamer added, no recording | They must be live in a chosen category, with a recording slot available. Check their state on **Streamers**. |
 | Recording, no clips yet | Clips depend on chat reactions and processing time. Check worker health on **Status**. |
-| Clips exist, no post text | Check `clips-posts`, the local model configuration, and available GPU memory. With a shared model server (`llm.url`), check that it is up and has finished loading, and that the key in `llm.api_key_file` is accepted. New drafts also wait while the server's other slot is busy, unless a post is due within `llm.defer_max_min`. |
+| Clips exist, no post text | Check `clips-posts` first. With the built-in model, check its configuration and available GPU memory. With a shared model server (`llm.url`), check instead that it is up and has finished loading, and that the key in `llm.api_key_file` is accepted. New drafts also wait while the server's other slot is busy, unless a post is due within `llm.defer_max_min`. |
 | Nothing in Queue | Approve a draft in **Posts**. The queue is for the posting plan. |
 | No publishing buttons | Check the token status and that publishing is enabled for that platform. Account login alone does not enable it. |
 | An automatic post failed | Read the warning on the clip. Check the [retry rules](../reference/publishing.md) before posting again; an interrupted attempt may already have reached the platform. |
