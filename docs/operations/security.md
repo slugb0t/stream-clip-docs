@@ -11,6 +11,10 @@
 - Secrets never go in the config file or in git: the Twitch token is
   `/var/lib/clips/secrets/twitch_token.json` (0600, clips) and the review password is
   `/etc/clips/secrets/web_password` (0640, root:clips).
+- A shared model server's API key lives in the file named in `llm.api_key_file`, for example
+  `/etc/clips/secrets/llm_api_key` (0640, root:clips). It is sent only to that server, as a
+  Bearer token, and never appears in logs or errors. Plain `http://` sends it unencrypted,
+  so keep the server on a private network or VPN.
 - The Twitch token only has `user:read:chat`; the app never posts to Twitch. Anyone who
   can open the review site can also redo this login from Settings' **Get started** card, which
   only shows while the login is missing or failing.
