@@ -11,7 +11,7 @@ stream-clips is a self-hosted Linux service with a private browser-based review 
 | ffmpeg 7 with `h264_nvenc` and `libass`, Python 3.13, sqlite3, `libegl1`, `libgles2` | See the header of `requirements.txt` |
 | Disk | Raw video is about 3.7 GB per hour per 1080p60 stream; raw retention is capped by `retention.raw_quota_gb` |
 | Twitch account and developer app | Public client type, device code flow, scope `user:read:chat` only |
-| llama.cpp CUDA build and a GGUF model (post desk only) | `llm.server_bin`, `llm.model`, `llm.mmproj`; about 19 GB of disk and 18 GB of GPU memory while drafting |
+| llama.cpp CUDA build and a GGUF model (post desk only) | `llm.server_bin`, `llm.model`, `llm.mmproj`; about 19 GB of disk and 18 GB of GPU memory while drafting. Or a [shared llama.cpp server](../reference/post-desk.md#shared-server) on your network, with nothing to install here |
 | Latest Node LTS and pnpm on the deploying machine | Builds the review site's app (`web/`); not needed on the service host |
 
 ## Accounts

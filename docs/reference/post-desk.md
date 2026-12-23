@@ -94,7 +94,26 @@ service starts the server on a free localhost port when it has work, checks free
 memory first (`llm.min_free_vram_gb`), and stops it after `llm.idle_unload_s` idle. llama-server's
 own host-RAM prompt cache stays off (`llm.cache_ram_mb`, `llm.ctx_checkpoints`): it grows with
 every request and stalls the server inside the service's memory limit. Set `llm.url` to use a
-shared OpenAI-compatible server instead.
+shared llama.cpp server instead.
+
+### Shared server
+
+If the host already runs a llama.cpp server for other tools, clips can use it as a second
+user instead of loading its own model. Set these in `[llm]`:
+
+| Setting | What it does |
+|---|---|
+| `url` | The server's address, for example `http://<server address>:8080`. clips then never starts its own llama-server. |
+| `api_key_file` | A file with the server's API key on one line, for example `/etc/clips/secrets/llm_api_key` (0640, root:clips). Sent as a Bearer token, never logged and never shown in errors. Empty = no key. |
+| `model_name` | The model name the server answers to; it is also saved with each draft. |
+| `slot` | The server slot clips always uses (llama.cpp `id_slot`), so the other user keeps its own slot and prompt cache. Start the server with `-np 2` or more. `-1` lets the server pick. |
+| `vision` | `true` when the server has the vision projector (mmproj). With `false`, drafts go without the thumbnail, layout checks keep the last layout, and screenshot reads ask you to type the numbers. Unset = on when `mmproj` is set. |
+| `top_p`, `top_k`, `presence_penalty` | Sampling sent with each request. Unset = the server's own defaults. |
+| `defer_max_min` | New clips' drafts wait while another slot is busy (`GET /slots`), unless the next posting time or the daily auto-pick is less than this many minutes away. Default 60. **Draft now** and **New options** never wait. |
+
+While the shared server is down, still loading its model or slow to answer, or rejects the
+key, clips keeps the clips in line and tries again a few minutes later. The error shows on
+the site. Each answer's speed goes to `llm.log` as one JSON line.
 
 
 

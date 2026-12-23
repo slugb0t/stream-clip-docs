@@ -4,7 +4,7 @@
 |---|---|---|
 | Code releases | `/opt/clips/releases/<rev>`, active `/opt/clips/current` | optional |
 | Config | `/etc/clips/clips.toml`, `/etc/clips/clips.env` | yes |
-| Secrets | `/var/lib/clips/secrets/twitch_token.json`, `/var/lib/clips/secrets/instagram.json`, `/etc/clips/secrets/web_password` | yes |
+| Secrets | `/var/lib/clips/secrets/twitch_token.json`, `/var/lib/clips/secrets/instagram.json`, `/etc/clips/secrets/web_password`, and with a shared model server the key file named in `llm.api_key_file` (for example `/etc/clips/secrets/llm_api_key`) | yes |
 | State, ratings, saved operational settings | `/var/lib/clips/state.db` (+ `backup/` copies at 01:30) | yes |
 | Reports | `/var/lib/clips/reports/<run>/` | yes |
 | Raw video, chat, clips | `/srv/clips-media/{raw,chat,candidates,eval}` | no, large and regenerated |
